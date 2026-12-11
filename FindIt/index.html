@@ -1,0 +1,458 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FindIt | Lost & Found Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo">Find<span>It.</span></a>
+
+    <nav id="navMenu">
+        <a href="#" data-view="home">Home</a>
+        <a href="#" data-view="browse">Browse Items</a>
+        <a href="#" data-view="dashboard" class="auth-only hidden">Dashboard</a>
+        <a href="#" data-view="admin" class="admin-only hidden">Admin</a>
+        <button id="loginBtn" class="btn-outline">Login</button>
+        <button id="registerBtn" class="btn-primary">Get Started</button>
+        <button id="logoutBtn" class="btn-outline hidden">Logout</button>
+    </nav>
+
+    <button class="menu-toggle" id="menuToggle">☰</button>
+</header>
+
+<main>
+
+    <!-- HOME PAGE -->
+    <section id="homeView" class="view">
+
+        <div class="hero">
+            <div class="hero-content">
+                <span class="tagline">SMART LOST & FOUND PLATFORM</span>
+
+                <h1>Lost Something?<br>
+                    <span>Let's Find It.</span>
+                </h1>
+
+                <p>
+                    A simple and smart platform for universities,
+                    schools, hospitals and offices to report,
+                    discover and recover lost belongings.
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="btn-primary" id="heroReportBtn">
+                        Report an Item
+                    </button>
+
+                    <button class="btn-light" data-view="browse">
+                        Browse Items
+                    </button>
+                </div>
+
+                <div class="features">
+                    <span>✓ Easy Reporting</span>
+                    <span>✓ Smart Searching</span>
+                    <span>✓ Item Tracking</span>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="hero-circle">
+                    <div class="hero-card">
+                        <div class="hero-icon">✓</div>
+                        <h3>Item Found!</h3>
+                        <p>Your belongings are one step closer.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="stats">
+            <div>
+                <h2 id="homeTotal">0</h2>
+                <p>Total Reports</p>
+            </div>
+
+            <div>
+                <h2 id="homeFound">0</h2>
+                <p>Found Items</p>
+            </div>
+
+            <div>
+                <h2 id="homeReturned">0</h2>
+                <p>Items Returned</p>
+            </div>
+
+            <div>
+                <h2>4+</h2>
+                <p>Institution Types</p>
+            </div>
+        </div>
+
+        <section class="how-section">
+            <h2>How FindIt Works</h2>
+
+            <div class="steps">
+                <div class="step-card">
+                    <div class="step-icon">📝</div>
+                    <h3>Report an Item</h3>
+                    <p>Submit lost or found item details.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-icon">🔍</div>
+                    <h3>Search Items</h3>
+                    <p>Find items using search and filters.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-icon">🤝</div>
+                    <h3>Claim an Item</h3>
+                    <p>Request and verify item ownership.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="cta">
+            <h2>Help Your Community Find What's Missing.</h2>
+            <button class="btn-light" id="ctaRegister">
+                Join FindIt
+            </button>
+        </div>
+
+    </section>
+
+    <!-- BROWSE PAGE -->
+    <section id="browseView" class="view hidden page-section">
+
+        <div class="page-heading">
+            <div>
+                <h1>Browse Items</h1>
+                <p>Explore lost and found reports.</p>
+            </div>
+
+            <button class="btn-primary" id="browseReportBtn">
+                + Report Item
+            </button>
+        </div>
+
+        <div class="filter-panel">
+
+            <input type="search" id="searchInput"
+                   placeholder="Search items...">
+
+            <select id="typeFilter">
+                <option value="all">All Reports</option>
+                <option value="Lost">Lost Items</option>
+                <option value="Found">Found Items</option>
+            </select>
+
+            <select id="categoryFilter">
+                <option value="all">All Categories</option>
+                <option>Electronics</option>
+                <option>Documents</option>
+                <option>Bags</option>
+                <option>Clothing</option>
+                <option>Accessories</option>
+                <option>Keys</option>
+                <option>Other</option>
+            </select>
+
+            <select id="institutionFilter">
+                <option value="all">All Institutions</option>
+                <option>University</option>
+                <option>School</option>
+                <option>Hospital</option>
+                <option>Office</option>
+                <option>Other</option>
+            </select>
+
+        </div>
+
+        <p id="resultsCount" class="results-count">0 reports</p>
+
+        <div id="itemsGrid" class="items-grid"></div>
+
+        <div id="emptyItems" class="empty-state hidden">
+            <h2>No Reports Found</h2>
+            <p>Try another search or report an item.</p>
+            <button class="btn-primary" id="emptyReportBtn">
+                Report Item
+            </button>
+        </div>
+
+    </section>
+
+    <!-- USER DASHBOARD -->
+    <section id="dashboardView" class="view hidden page-section">
+
+        <div class="page-heading">
+            <div>
+                <h1>My Dashboard</h1>
+                <p>Welcome back, <b id="welcomeName">User</b></p>
+            </div>
+
+            <button class="btn-primary" id="dashboardReportBtn">
+                + New Report
+            </button>
+        </div>
+
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <p>My Reports</p>
+                <h2 id="myReportsCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending Reports</p>
+                <h2 id="myPendingCount">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>My Claims</p>
+                <h2 id="myClaimsCount">0</h2>
+            </div>
+        </div>
+
+        <div class="content-panel">
+            <h2>My Reports</h2>
+            <div id="myReportsList" class="table-wrap"></div>
+        </div>
+
+        <div class="content-panel">
+            <h2>My Claim Requests</h2>
+            <div id="myClaimsList" class="table-wrap"></div>
+        </div>
+
+    </section>
+
+    <!-- REPORT FORM -->
+    <section id="reportView" class="view hidden page-section">
+
+        <div class="page-heading">
+            <div>
+                <h1>Report an Item</h1>
+                <p>Provide the details of the lost or found item.</p>
+            </div>
+        </div>
+
+        <form id="reportForm" class="form-card">
+
+            <div class="form-row">
+
+                <label>Report Type
+                    <select name="type" required>
+                        <option value="Lost">Lost Item</option>
+                        <option value="Found">Found Item</option>
+                    </select>
+                </label>
+
+                <label>Category
+                    <select name="category" required>
+                        <option value="">Select Category</option>
+                        <option>Electronics</option>
+                        <option>Documents</option>
+                        <option>Bags</option>
+                        <option>Clothing</option>
+                        <option>Accessories</option>
+                        <option>Keys</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+
+            </div>
+
+            <label>Item Name
+                <input type="text" name="title"
+                       placeholder="Enter item name" required>
+            </label>
+
+            <label>Description
+                <textarea name="description" rows="4"
+                          placeholder="Describe the item..." required></textarea>
+            </label>
+
+            <div class="form-row">
+
+                <label>Institution Type
+                    <select name="institution" required>
+                        <option value="">Select Institution</option>
+                        <option>University</option>
+                        <option>School</option>
+                        <option>Hospital</option>
+                        <option>Office</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+
+                <label>Institution Name
+                    <input type="text" name="institutionName"
+                           placeholder="Institution name" required>
+                </label>
+
+            </div>
+
+            <div class="form-row">
+
+                <label>Location
+                    <input type="text" name="location"
+                           placeholder="Where was it lost/found?" required>
+                </label>
+
+                <label>Date
+                    <input type="date" name="date" required>
+                </label>
+
+            </div>
+
+            <label>Upload Item Image
+                <input type="file" id="itemImage" accept="image/*">
+                <small>Optional. Maximum image size: 700 KB.</small>
+            </label>
+
+            <div id="imagePreview" class="hidden"></div>
+
+            <div class="form-buttons">
+                <button type="button" class="btn-light"
+                        data-view="browse">Cancel</button>
+
+                <button type="submit" class="btn-primary">
+                    Submit Report
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- ADMIN DASHBOARD -->
+    <section id="adminView" class="view hidden page-section">
+
+        <div class="page-heading">
+            <div>
+                <h1>Admin Dashboard</h1>
+                <p>Manage institutional lost and found reports.</p>
+            </div>
+            <span class="admin-tag">ADMIN PANEL</span>
+        </div>
+
+        <div class="dashboard-stats four">
+
+            <div class="stat-card">
+                <p>Total Reports</p>
+                <h2 id="adminTotal">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Pending</p>
+                <h2 id="adminPending">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Approved</p>
+                <h2 id="adminApproved">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Claims</p>
+                <h2 id="adminClaims">0</h2>
+            </div>
+
+        </div>
+
+        <div class="content-panel">
+            <h2>Manage Reports</h2>
+
+            <select id="adminStatusFilter">
+                <option value="all">All Statuses</option>
+                <option>Pending</option>
+                <option>Approved</option>
+                <option>Rejected</option>
+            </select>
+
+            <div id="adminReportsList" class="table-wrap"></div>
+        </div>
+
+        <div class="content-panel">
+            <h2>Manage Claims</h2>
+            <div id="adminClaimsList" class="table-wrap"></div>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <a href="#" class="logo">Find<span>It.</span></a>
+    <p>Bringing communities and lost belongings together.</p>
+    <small>© <span id="year"></span> FindIt. Demo Project.</small>
+</footer>
+
+<!-- LOGIN / REGISTER MODAL -->
+<div id="authModal" class="modal-backdrop hidden">
+
+    <div class="modal-card">
+
+        <button id="closeModal" class="close-modal">×</button>
+
+        <div class="modal-logo">F</div>
+
+        <h2 id="authTitle">Login to FindIt</h2>
+        <p id="authSubtitle">Access your account.</p>
+
+        <form id="authForm">
+
+            <div id="nameField" class="hidden">
+                <label>Full Name
+                    <input name="name" placeholder="Your name">
+                </label>
+            </div>
+
+            <label>Email Address
+                <input type="email" name="email"
+                       placeholder="Email address" required>
+            </label>
+
+            <label>Password
+                <input type="password" name="password"
+                       placeholder="Password" minlength="4" required>
+            </label>
+
+            <div id="institutionField" class="hidden">
+                <label>Institution Name
+                    <input name="institution"
+                           placeholder="Your institution">
+                </label>
+            </div>
+
+            <p id="authError" class="form-error"></p>
+
+            <button type="submit" id="authSubmit"
+                    class="btn-primary btn-full">Login</button>
+
+        </form>
+
+        <p id="switchAuthText" class="switch-auth"></p>
+
+        <div class="demo-login">
+            <b>Demo Admin Login</b>
+            <span>Email: admin@findit.demo</span>
+            <span>Password: admin123</span>
+        </div>
+
+    </div>
+
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
